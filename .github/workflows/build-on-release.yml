@@ -27,7 +27,8 @@ jobs:
         run: |
           apt-get update
           apt-get install -y --no-install-recommends binutils
-          python -m pip install --no-cache-dir -r requirements.txt pyinstaller==6.22.3
+          python -m pip install --no-cache-dir -r requirements.txt pyinstaller==6.22.3 \
+            pytest pytest-asyncio==1.4.0
 
       - name: Set executable version
         shell: python
@@ -43,7 +44,7 @@ jobs:
           init.write_text(source.replace(marker, f"__version__ = {os.environ['KRR_VERSION']!r}"))
 
       - name: Run tests, including CloudNativePG regressions
-        run: python -m pytest -q --tb=short
+        run: python -m pytest -q --tb=short tests
 
       - name: Build executable
         run: |
